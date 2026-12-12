@@ -1,0 +1,14 @@
+description: |
+  Red, green and blue status LEDs drawn on the CaGiMe SK6812 chain.
+  Each child is one color channel, in the order red, green, blue; turning a
+  child on lights that channel on every pixel of the strip named by the
+  cagime_led_test behavior, which also owns the switched LED rail.
+
+  Give the node "gpio-leds" as a second compatible so that zmk-rgbled-widget,
+  which looks for a gpio-leds node, uses it. Keep CONFIG_LED_GPIO off: the
+  children have no GPIOs.
+
+compatible: "cagime,strip-leds"
+
+child-binding:
+  description: One color channel.

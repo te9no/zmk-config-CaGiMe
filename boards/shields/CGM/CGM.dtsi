@@ -75,6 +75,26 @@
     };
 };
 
+/* zmk-rgbled-widget status on the SK6812 chain (see cagime,strip-leds). The
+ * XIAO's own LED node is disabled so that the widget picks this node. */
+/ {
+    cagime_status_leds: cagime_status_leds {
+        compatible = "cagime,strip-leds", "gpio-leds";
+
+        cagime_status_red: red {};
+        cagime_status_green: green {};
+        cagime_status_blue: blue {};
+    };
+
+    aliases {
+        led-red = &cagime_status_red;
+        led-green = &cagime_status_green;
+        led-blue = &cagime_status_blue;
+    };
+};
+
+&{/leds} { status = "disabled"; };
+
 /* IO_1 and IO_3 share the NFC pins. */
 &uicr { nfct-pins-as-gpios; };
 
